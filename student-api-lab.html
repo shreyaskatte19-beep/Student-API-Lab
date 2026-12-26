@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1730"><title>Student API Lab</title>
+<style>
+:root{--bg:#0b1730;--card:#122544;--card2:#18345c;--line:#294a78;--text:#eef5ff;--muted:#a8bad5;--teal:#2dd4bf;--orange:#ff994d;--red:#ff7185;--green:#52d6a5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:25px 20px 55px}header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:45px;height:45px;border-radius:12px;background:var(--teal);color:#082039;display:grid;place-items:center;font-weight:900;font-size:20px}
+h1{font-size:24px;margin:0}.subtitle{font-size:12px;color:var(--muted);margin-top:4px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--text);padding:10px 13px;border-radius:9px;font-weight:650}
+button.primary{background:var(--teal);color:#062333;border-color:var(--teal)}button.danger{border-color:#884052;color:#ff9cac;background:#351e31}
+input,select{background:#0b1b34;border:1px solid var(--line);color:var(--text);padding:11px;border-radius:8px;width:100%;outline:none}
+label{font-size:12px;color:var(--muted);display:block;margin:0 0 6px}
+.hero{border:1px solid var(--line);border-radius:15px;padding:22px;background:linear-gradient(115deg,#16345a,#10213d);margin-bottom:17px}
+.tag{font-size:10px;letter-spacing:2px;color:var(--orange);font-weight:800}.hero h2{margin:8px 0;font-size:27px}.hero p{margin:0;color:var(--muted);line-height:1.6}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}.flow div{border:1px solid var(--line);padding:11px;border-radius:9px;text-align:center;font-size:12px;color:var(--muted)}.flow b{display:block;color:var(--teal);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:16px}
+h3{margin:0 0 14px;font-size:16px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin-bottom:11px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.status{padding:10px;border-radius:8px;background:#0b1b34;border:1px solid var(--line);color:var(--muted);font-size:12px;margin-top:12px;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#0e203b;border:1px solid var(--line);padding:13px;border-radius:9px}.stat span{font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:5px}
+.toolbar{display:grid;grid-template-columns:1fr 110px 130px auto;gap:8px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--teal);font-weight:700}td{color:#dce8fa}td button{padding:6px 8px;font-size:11px;margin:2px}
+.table-wrap{overflow-x:auto}.empty{text-align:center;padding:22px;color:var(--muted);border:1px dashed var(--line);border-radius:9px;font-size:13px}
+.tabs{display:flex;gap:7px;margin-bottom:13px}.tabs button.active{border-color:var(--teal);color:var(--teal);background:#123b4a}
+.hidden{display:none!important}.endpoint{font:11px ui-monospace,monospace;color:#a8c7f3;background:#0b1b34;padding:8px;border-radius:7px;display:block;margin:6px 0;overflow-wrap:anywhere}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){header{align-items:flex-start;flex-direction:column}.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style></head>
+<body><main class="wrap">
+<header><div class="brand"><div class="logo">API</div><div><h1>Student API Lab</h1><div class="subtitle">BASDLI507 · AI-Assisted Software Development Lab</div></div></div><button id="logout">Clear token / Logout</button></header>
+<section class="hero"><div class="tag">STUDENT RECORD MANAGEMENT</div><h2>One source of truth for student records</h2><p>A simple frontend for connecting to your Node.js / Express REST API. Manage student records, search and paginate results, and sign in using JWT authentication.</p><div class="flow"><div><b>01 · React-style UI</b>Student dashboard</div><div><b>02 · Express API</b>REST endpoints</div><div><b>03 · Mongoose</b>Student model</div><div><b>04 · MongoDB</b>Student records</div></div></section>
+<div class="grid"><div>
+<section class="card"><h3>Connect to your backend</h3><div class="field"><label>API base URL</label><input id="apiBase" value="http://localhost:3001" placeholder="https://your-api.onrender.com"></div><div class="actions"><button class="primary" id="health">Check server health</button><button id="load">Load students</button></div><div class="status" id="connection">Not connected yet. Start your Express server and check the API URL.</div></section>
+<section class="card"><h3>Student records</h3><div class="toolbar"><input id="search" placeholder="Search by name"><input id="page" type="number" min="1" value="1" aria-label="Page"><select id="limit"><option>10</option><option>20</option><option>50</option></select><button class="primary" id="searchBtn">Search</button></div><div class="table-wrap" id="tableArea"><div class="empty">Connect to your backend and click “Load students”.</div></div><div class="actions"><button id="prev">Previous</button><button id="next">Next</button><span class="muted" id="pageInfo">Page 1</span></div></section>
+</div><div>
+<section class="card"><h3>Add / update student</h3><div class="field"><label>Student name *</label><input id="name" placeholder="e.g. Meera Sharma"></div><div class="row"><div class="field"><label>Roll number</label><input id="roll" placeholder="e.g. 23ISE001"></div><div class="field"><label>Email</label><input id="email" type="email" placeholder="student@example.com"></div></div><div class="field"><label>Marks (optional, comma-separated)</label><input id="marks" placeholder="e.g. 85, 90, 78"></div><div class="actions"><button class="primary" id="save">Create student</button><button id="reset">Clear form</button></div><div class="muted" id="editHint">Use Edit in the table to load a record here, then save changes.</div></section>
+<section class="card"><h3>Authentication (JWT)</h3><div class="tabs"><button class="active" id="loginTab">Login</button><button id="registerTab">Register</button></div><div class="field"><label>Email</label><input id="authEmail" type="email" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="authPassword" type="password" placeholder="Password"></div><button class="primary" id="authAction">Login</button><div class="status" id="authStatus">JWT token will be stored in this browser after successful login.</div></section>
+<section class="card"><h3>REST API endpoints</h3><span class="endpoint">GET /api/students?page=1&amp;limit=10&amp;search=ra</span><span class="endpoint">GET /api/students/:id</span><span class="endpoint">POST /api/students</span><span class="endpoint">PUT /api/students/:id</span><span class="endpoint">PATCH /api/students/:id</span><span class="endpoint">DELETE /api/students/:id</span><span class="endpoint">POST /api/auth/login · /register</span><p class="muted">These routes must exist in your backend and return JSON. Configure the API base URL above to match your deployed server.</p></section>
+</div></div>
+<footer>Student API Lab · Frontend starter · Requires a separately running Express + MongoDB backend</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let token=localStorage.getItem('studentApiToken')||'',editingId=null,authMode='login',currentPage=1,totalPages=1;
+const base=()=> $('apiBase').value.trim().replace(/\/+$/,'');
+function headers(json=true){let h={};if(json)h['Content-Type']='application/json';if(token)h.Authorization='Bearer '+token;return h}
+async function request(path,opts={}){let r=await fetch(base()+path,{...opts,headers:{...headers(opts.body!==undefined),...(opts.headers||{})}});let txt=await r.text(),data;try{data=txt?JSON.parse(txt):{}}catch{data={message:txt}}if(!r.ok)throw new Error(data.message||data.error||('HTTP '+r.status));return {data,status:r.status}}
+function message(id,msg){$(id).textContent=msg}
+$('health').onclick=async()=>{try{let r=await request('/health',{headers:{}});message('connection','Server response: '+JSON.stringify(r.data))}catch(e){message('connection','Could not reach /health. Check your backend URL, server status and CORS. '+e.message)}};
+async function loadStudents(){let p=Math.max(1,Number($('page').value)||1),limit=Number($('limit').value)||10,q=encodeURIComponent($('search').value.trim());try{let r=await request(`/api/students?page=${p}&limit=${limit}&search=${q}`);let d=r.data;let rows=Array.isArray(d)?d:(d.data||d.students||[]);currentPage=Number(d.page)||p;totalPages=Number(d.totalPages)||Math.max(1,Math.ceil((Number(d.total)||rows.length)/limit));$('pageInfo').textContent=`Page ${currentPage} of ${totalPages} · ${d.total??rows.length} records`;if(!rows.length){$('tableArea').innerHTML='<div class="empty">No student records found.</div>';return}
+$('tableArea').innerHTML='<table><thead><tr><th>Name</th><th>Roll no.</th><th>Email</th><th>Actions</th></tr></thead><tbody>'+rows.map(s=>{let id=s._id||s.id;return `<tr><td>${esc(s.name||'')}</td><td>${esc(s.rollNumber||'')}</td><td>${esc(s.email||'')}</td><td><button data-edit="${esc(id)}">Edit</button><button class="danger" data-delete="${esc(id)}">Delete</button></td></tr>`}).join('')+'</tbody></table>';
+$('tableArea').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editStudent(rows.find(s=>(s._id||s.id)===b.dataset.edit)));
+$('tableArea').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteStudent(b.dataset.delete));
+message('connection','Connected successfully. Student list loaded.');
+}catch(e){$('tableArea').innerHTML='<div class="empty">Could not load students: '+esc(e.message)+'<br>Confirm that GET /api/students is implemented on your backend.</div>';message('connection','API request failed: '+e.message)}}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('load').onclick=loadStudents;$('searchBtn').onclick=()=>{$('page').value=1;loadStudents()};$('prev').onclick=()=>{if(currentPage>1){$('page').value=currentPage-1;loadStudents()}};$('next').onclick=()=>{if(currentPage<totalPages){$('page').value=currentPage+1;loadStudents()}};
+function editStudent(s){if(!s)return;editingId=s._id||s.id;$('name').value=s.name||'';$('roll').value=s.rollNumber||'';$('email').value=s.email||'';$('marks').value=Array.isArray(s.marks)?s.marks.map(m=>typeof m==='object'?m.score:m).join(', '):'';$('save').textContent='Update student';$('editHint').textContent='Editing record '+editingId}
+$('reset').onclick=()=>{editingId=null;['name','roll','email','marks'].forEach(x=>$(x).value='');$('save').textContent='Create student';$('editHint').textContent='Use Edit in the table to load a record here, then save changes.'};
+$('save').onclick=async()=>{let name=$('name').value.trim();if(!name)return alert('Student name is required.');let payload={name,rollNumber:$('roll').value.trim(),email:$('email').value.trim()};let vals=$('marks').value.split(',').map(x=>x.trim()).filter(Boolean);if(vals.length)payload.marks=vals.map((v,i)=>({subject:'Subject '+(i+1),score:Number(v)}));try{if(editingId){await request('/api/students/'+encodeURIComponent(editingId),{method:'PUT',body:JSON.stringify(payload)})}else{await request('/api/students',{method:'POST',body:JSON.stringify(payload)})}alert(editingId?'Student updated.':'Student created.');$('reset').click();loadStudents()}catch(e){alert('Save failed: '+e.message)}};
+async function deleteStudent(id){if(!confirm('Delete this student record?'))return;try{await request('/api/students/'+encodeURIComponent(id),{method:'DELETE'});loadStudents()}catch(e){alert('Delete failed: '+e.message)}}
+$('loginTab').onclick=()=>setAuth('login');$('registerTab').onclick=()=>setAuth('register');function setAuth(m){authMode=m;$('loginTab').classList.toggle('active',m==='login');$('registerTab').classList.toggle('active',m==='register');$('authAction').textContent=m==='login'?'Login':'Register'}
+$('authAction').onclick=async()=>{let email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||!password)return alert('Enter email and password.');try{let r=await request('/api/auth/'+authMode,{method:'POST',body:JSON.stringify({email,password})});let t=r.data.token||r.data.accessToken||r.data.data?.token;if(t){token=t;localStorage.setItem('studentApiToken',t);message('authStatus','Authentication successful. JWT token saved in this browser.')}else message('authStatus','Request succeeded, but no token field was found in the response. Check your backend response format.')}catch(e){message('authStatus','Authentication failed: '+e.message)}};
+$('logout').onclick=()=>{token='';localStorage.removeItem('studentApiToken');message('authStatus','Token cleared. You are logged out.')};
+if(token)message('authStatus','A JWT token is already saved in this browser.');
+</script></body></html>
